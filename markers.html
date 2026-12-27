@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>מדריך מרקרים וטיפים למבחן בתנ"ך — סיפורי האבות 1</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23fef3c7'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='36'%3E🖍️%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --ink: #1e293b;
+      --muted: #5b6475;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+      --border: #e2dcd0;
+      --yellow: #fef08a;
+      --pink: #fbcfe8;
+      --blue: #bae6fd;
+      --green: #bbf7d0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .container {
+      max-width: 920px;
+      margin-inline: auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1px solid #f59e0b55;
+      border-radius: 20px;
+      padding: 2rem;
+      margin-block-end: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    header h1 {
+      margin: 0 0 0.4rem;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      color: #78350f;
+    }
+
+    header p {
+      margin: 0;
+      color: #92400e;
+      font-size: 1rem;
+    }
+
+    .print-btn {
+      background: #92400e;
+      color: #fff;
+      border: none;
+      padding: 0.7rem 1.25rem;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .print-btn:hover {
+      background: #78350f;
+      transform: translateY(-1px);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.5rem;
+      margin-block-end: 1.5rem;
+      box-shadow: 0 4px 16px rgba(30, 41, 59, 0.04);
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 1.3rem;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .legend {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    .legend-item {
+      padding: 0.9rem 1rem;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .hl-yellow { background: var(--yellow); padding: 0.1em 0.35em; border-radius: 6px; font-weight: 600; }
+    .hl-pink   { background: var(--pink);   padding: 0.1em 0.35em; border-radius: 6px; font-weight: 600; }
+    .hl-blue   { background: var(--blue);   padding: 0.1em 0.35em; border-radius: 6px; font-weight: 600; }
+    .hl-green  { background: var(--green);  padding: 0.1em 0.35em; border-radius: 6px; font-weight: 600; }
+
+    .chapter-list {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .chapter-box {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.1rem 1.25rem;
+      background: #fffdf9;
+    }
+
+    .chapter-box h3 {
+      margin: 0 0 0.6rem;
+      font-size: 1.1rem;
+      color: #1e293b;
+    }
+
+    .chapter-box ul {
+      margin: 0;
+      padding-inline-start: 1.25rem;
+    }
+
+    .chapter-box li {
+      margin-block-end: 0.45rem;
+    }
+
+    .formula {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .step {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 1rem;
+    }
+
+    .step-num {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      width: 26px;
+      height: 26px;
+      line-height: 26px;
+      text-align: center;
+      border-radius: 50%;
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-inline-end: 0.4rem;
+    }
+
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .checklist label {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      cursor: pointer;
+      padding: 0.55rem 0.75rem;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+
+    .checklist input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .print-btn {
+        display: none;
+      }
+      .card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>🖍️ מדריך מרקרים ושיטת מענה למבחן בתנ"ך</h1>
+        <p>מבחן "סיפורי האבות 1" — בראשית י"ב, ט"ו, ט"ז, י"ח, כ"א | הילה הורוביץ</p>
+      </div>
+      <button type="button" class="print-btn" onclick="window.print()">🖨️ הדפסה / שמירה כ-PDF</button>
+    </header>
+
+    <section class="card">
+      <h2>🎨 קוד צבעים חכם למרקרים (תוך כדי המבחן)</h2>
+      <p>המורה ביקשה להביא מרקרים — לא כדי לצבוע את כל הדף, אלא כדי למצוא תוך שנייה כל הוכחה בטקסט:</p>
+      <div class="legend">
+        <div class="legend-item" style="background:#fefce8;">
+          <span class="hl-yellow">מרקר צהוב</span><br>
+          <strong>מילים מנחות ופעלים חוזרים</strong> (למשל: "שלח", "צחוק", "ראה", "שמע")
+        </div>
+        <div class="legend-item" style="background:#fdf2f8;">
+          <span class="hl-pink">מרקר ורוד</span><br>
+          <strong>הבטחות, בריתות וקול ה'</strong> (זרע, ארץ, ברכה, נבואה)
+        </div>
+        <div class="legend-item" style="background:#f0f9ff;">
+          <span class="hl-blue">מרקר כחול / תכלת</span><br>
+          <strong>מדרשי שם ואטיולוגיה</strong> (ישמעאל, באר לחי ראי, יצחק, באר שבע)
+        </div>
+        <div class="legend-item" style="background:#f0fdf4;">
+          <span class="hl-green">מרקר ירוק</span><br>
+          <strong>קושי, מבחן או דילמה מוסרית</strong> (עקרות, רעב, עינוי, ויכוח)
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>📖 מה חשוב לזכור בכל פרק בתוך התנ"ך עצמו?</h2>
+      <div class="chapter-list">
+        <div class="chapter-box">
+          <h3>בראשית פרק י"ב — לך לך והירידה למצרים</h3>
+          <ul>
+            <li><span class="hl-pink">פס' א'–ג':</span> 3 נטישות ("מארצך וממולדתך ומבית אביך") + 7 ברכות והבטחות.</li>
+            <li><span class="hl-green">פס' י'–י"ג:</span> מיד אחרי ההבטחה לארץ — רעב! אברם יורד למצרים ומבקש משרי: "אמרי נא אחותי את".</li>
+            <li><span class="hl-yellow">פס' י"ז–כ':</span> ה' מתערב בנגעים; פרעה נוזף באברם ("מה זאת עשית לי") ומשלח אותו ברכוש רב.</li>
+          </ul>
+        </div>
+
+        <div class="chapter-box">
+          <h3>בראשית פרק ט"ו — ברית בין הבתרים</h3>
+          <ul>
+            <li><span class="hl-pink">פס' א'–ו':</span> אברם חושש ("מה תיתן לי ואנוכי הולך ערירי") — ה' מבטיח זרע ככוכבים.</li>
+            <li><span class="hl-green">פס' י"ב–ט"ז:</span> תרדמה ואימה חשכה; נבואת ארבע מאות שנות השעבוד ("כי גר יהיה זרעך... דור רביעי ישובו הנה").</li>
+            <li><span class="hl-pink">פס' י"ז–י"ח:</span> "תנור עשן ולפיד אש" (מייצגים את ה') עוברים בין הבתרים — ברית חד-צדדית מחייבת מצד ה'.</li>
+          </ul>
+        </div>
+
+        <div class="chapter-box">
+          <h3>בראשית פרק ט"ז — שרי, הגר וישמעאל</h3>
+          <ul>
+            <li><span class="hl-green">פס' א'–ו':</span> פתרון משפטי לעקרות (כחוקי חמורבי) — שרי נותנת את הגר, הגר מזלזלת, ושרי מענה אותה.</li>
+            <li><span class="hl-blue">פס' י"א–י"ד:</span> מדרש שם ל<strong>ישמעאל</strong> ("כי שמע ה' אל עונייך") ולבאר <strong>"באר לחי ראי"</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="chapter-box">
+          <h3>בראשית פרק י"ח — שלושת המלאכים והוויכוח על סדום</h3>
+          <ul>
+            <li><span class="hl-yellow">פס' א'–ח':</span> דגש על זריזות אברהם בהכנסת אורחים ("וימהר", "מהרי", "רץ").</li>
+            <li><span class="hl-yellow">פס' י"ב–ט"ו:</span> צחוק שרה ("אחרי בלותי הייתה לי עדנה") והשאלה הרטורית: "היפלא מה' דבר?".</li>
+            <li><span class="hl-green">פס' כ"ג–ל"ג:</span> אברהם מתווכח עם ה' בשם הצדק: "האף תספה צדיק עם רשע?" / "השופט כל הארץ לא יעשה משפט?".</li>
+          </ul>
+        </div>
+
+        <div class="chapter-box">
+          <h3>בראשית פרק כ"א — הולדת יצחק, גירוש ישמעאל וברית אבימלך</h3>
+          <ul>
+            <li><span class="hl-blue">פס' א'–ז':</span> מדרש שם ל<strong>יצחק</strong> ("צחוק עשה לי אלוהים").</li>
+            <li><span class="hl-green">פס' ט'–כ"א:</span> שרה דורשת לגרש ("כי לא יירש בן האמה"), ה' מצווה לשמוע בקול שרה כי "ביצחק ייקרא לך זרע", ובמדבר ה' שומע את קול הנער ("ישמעאל") ומציל אותו.</li>
+            <li><span class="hl-blue">פס' כ"ב–ל"ד:</span> שבע הכבשות + שבועה — אטיולוגיה לשם <strong>באר שבע</strong>, ונטיעת האשל.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>✍️ נוסחת 3 השלבים לתשובה של 100 בתנ"ך</h2>
+      <div class="formula">
+        <div class="step">
+          <span class="step-num">1</span><strong>טענה ישירה וברורה</strong><br>
+          לענות בדיוק על השאלה במשפט פתיחה חד ("הקושי של אברם הוא...", "מטרת המעשה היא...").
+        </div>
+        <div class="step">
+          <span class="step-num">2</span><strong>ביסוס מהכתוב</strong><br>
+          לצטט מילים מדויקות מהפסוק ולציין <strong>פרק ופסוק</strong> (למשל: פרק י"ח, פס' 25).
+        </div>
+        <div class="step">
+          <span class="step-num">3</span><strong>הסבר ומסר</strong><br>
+          להסביר במילים שלך איך הציטוט מוכיח את הטענה, ומה המסר הרעיוני/מוסרי של הסיפור.
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>🎒 צ'קליסט מוכנות ליום רביעי (30.12)</h2>
+      <ul class="checklist">
+        <li><label><input type="checkbox"> <strong>ספר תנ"ך מלא</strong> (בלי תנ"ך אי אפשר להיבחן! לוודא שאין בו סיכומים כתובים אסורים).</label></li>
+        <li><label><input type="checkbox"> <strong>עט כחול או שחור</strong> (ועוד עט רזרבי).</label></li>
+        <li><label><input type="checkbox"> <strong>3–4 מרקרים</strong> בצבעים ברורים.</label></li>
+        <li><label><input type="checkbox"> עברתי על כל 5 הפרקים וראיתי שאני מכירה את הסדר הכרונולוגי והקשרים ביניהם.</label></li>
+      </ul>
+    </section>
+  </div>
+</body>
+</html>

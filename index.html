@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>סיפורי האבות 1 — מרכז הלמידה המלא למבחן בתנ"ך</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
+  <style>
+    :root {
+      --nav-bg: #1e1b4b;
+      --nav-text: #e0e7ff;
+      --accent: #6366f1;
+      --accent-active: #ffffff;
+      --accent-active-ink: #1e1b4b;
+      --pdf-bg: #f59e0b;
+      --pdf-ink: #1e1b4b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Segoe UI', 'Arial', sans-serif;
+      background: #f8fafc;
+      overflow: hidden;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      height: 100dvh;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+      color: #ffffff;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22);
+      z-index: 10;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-emoji {
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      line-height: 1.2;
+      font-weight: 800;
+    }
+
+    .brand-text span {
+      font-size: 0.78rem;
+      color: #c7d2fe;
+      display: block;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--nav-text);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--accent-active);
+      color: var(--accent-active-ink);
+      border-color: #ffffff;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+    }
+
+    .tab-btn:focus-visible,
+    .pdf-link:focus-visible {
+      outline: 3px solid #fde047;
+      outline-offset: 2px;
+    }
+
+    .pdf-link {
+      text-decoration: none;
+      background: var(--pdf-bg);
+      color: var(--pdf-ink);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: filter 0.15s ease;
+    }
+
+    .pdf-link:hover {
+      filter: brightness(1.07);
+    }
+
+    .viewer-wrap {
+      flex: 1;
+      min-height: 0;
+      background: #ffffff;
+    }
+
+    iframe#viewer {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    @media (max-width: 720px) {
+      .topbar {
+        padding: 8px 10px;
+      }
+      .brand-text span {
+        display: none;
+      }
+      .tab-btn, .pdf-link {
+        padding: 6px 10px;
+        font-size: 0.82rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-emoji" aria-hidden="true">📖</span>
+        <div class="brand-text">
+          <h1>סיפורי האבות 1 — מרכז הלמידה המלא</h1>
+          <span>בראשית י"ב, ט"ו, ט"ז, י"ח, כ"א • מבחן 30.12.2026</span>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist" aria-label="כלי למידה">
+        <button type="button" class="tab-btn" role="tab" data-key="site" data-src="site.html" aria-selected="true">
+          🌐 אתר הלמידה
+        </button>
+        <button type="button" class="tab-btn" role="tab" data-key="presentation" data-src="presentation.html" aria-selected="false">
+          📊 המצגת (26)
+        </button>
+        <button type="button" class="tab-btn" role="tab" data-key="game" data-src="game.html" aria-selected="false">
+          🎯 משחק טריוויה (45)
+        </button>
+        <button type="button" class="tab-btn" role="tab" data-key="summary" data-src="summary.html" aria-selected="false">
+          📖 סיכום להקראה
+        </button>
+        <button type="button" class="tab-btn" role="tab" data-key="markers" data-src="markers.html" aria-selected="false">
+          🖍️ מרקרים וטיפים
+        </button>
+      </nav>
+
+      <a class="pdf-link" href="summary.pdf" download="סיכום_להקראה_סיפורי_האבות_1.pdf">
+        📥 הורד PDF להקראה
+      </a>
+    </header>
+
+    <main class="viewer-wrap">
+      <iframe id="viewer" src="site.html" title="תוכן למידה — סיפורי האבות 1"></iframe>
+    </main>
+  </div>
+
+  <script>
+    const viewer = document.getElementById("viewer");
+    const tabBtns = Array.from(document.querySelectorAll(".tab-btn"));
+
+    function selectTab(key, updateHash = true) {
+      const target = tabBtns.find(b => b.dataset.key === key) || tabBtns[0];
+      tabBtns.forEach(b => b.setAttribute("aria-selected", b === target ? "true" : "false"));
+      if (viewer.getAttribute("src") !== target.dataset.src) {
+        viewer.setAttribute("src", target.dataset.src);
+      }
+      if (updateHash) {
+        history.replaceState(null, "", "#" + target.dataset.key);
+      }
+    }
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => selectTab(btn.dataset.key));
+    });
+
+    const initialHash = location.hash.replace("#", "");
+    if (initialHash) {
+      selectTab(initialHash, false);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>סיפורי האבות 1 — אתר למידה, מושגים, השוואות ותרגול</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231e3a8a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='34'%3E📜%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #f8f6f2;
+      --surface: #ffffff;
+      --surface-alt: #fdfbf7;
+      --ink: #1e293b;
+      --muted: #526075;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --gold: #b45309;
+      --gold-soft: #fef3c7;
+      --border: #e2ddd3;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, #1e3a8a 0%, #312e81 100%);
+      color: #fff;
+      padding: 2rem 1.25rem 1.5rem;
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin-inline: auto;
+    }
+
+    .topbar h1 {
+      margin: 0 0 0.4rem;
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+    }
+
+    .topbar p {
+      margin: 0;
+      color: #dbeafe;
+      font-size: 1rem;
+    }
+
+    .main-wrap {
+      max-width: 1080px;
+      margin-inline: auto;
+      padding: 1.25rem 1rem 4rem;
+    }
+
+    /* Tabs following modern accessibility & visual indicator patterns */
+    .tablist-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 0.35rem;
+      margin-block-end: 1.5rem;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      overflow-x: auto;
+      display: flex;
+      gap: 0.25rem;
+    }
+
+    [role="tab"] {
+      flex: 1 0 auto;
+      position: relative;
+      background: transparent;
+      border: none;
+      padding: 0.85rem 1.15rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      border-radius: 12px;
+      white-space: nowrap;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    [role="tab"]:hover {
+      background: #f1f5f9;
+      color: var(--ink);
+    }
+
+    [role="tab"][aria-selected="true"] {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    [role="tab"][aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 14% 0;
+      border-block-end: 3px solid var(--accent);
+      border-radius: 3px;
+    }
+
+    .panel-inner {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .card h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.35rem;
+      color: #1e3a8a;
+    }
+
+    .card h3 {
+      margin: 1rem 0 0.45rem;
+      font-size: 1.08rem;
+      color: var(--gold);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: #92400e;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-inline-end: 0.4rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1rem;
+      margin-top: 0.75rem;
+    }
+
+    .mini-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 1.15rem;
+    }
+
+    .mini-box strong {
+      color: #1e3a8a;
+    }
+
+    ul.clean {
+      margin: 0.4rem 0 0;
+      padding-inline-start: 1.2rem;
+    }
+
+    ul.clean li {
+      margin-block-end: 0.4rem;
+    }
+
+    /* Concepts filter & grid */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .search-input {
+      flex: 1 1 240px;
+      padding: 0.7rem 1rem;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.98rem;
+      font-family: inherit;
+    }
+
+    .pill-btn {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--ink);
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .concepts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1rem;
+    }
+
+    .concept-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .concept-card h4 {
+      margin: 0;
+      font-size: 1.1rem;
+      color: #1e3a8a;
+    }
+
+    .concept-meta {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    /* Responsive tables */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      container-type: inline-size;
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      text-align: right;
+    }
+
+    thead th {
+      position: sticky;
+      inset-block-start: 0;
+      background: #1e3a8a;
+      color: #fff;
+      padding: 0.85rem 1rem;
+      font-size: 0.95rem;
+      z-index: 2;
+    }
+
+    tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      background: #f8fafc;
+      color: #1e3a8a;
+      font-weight: 700;
+      padding: 0.85rem 1rem;
+      border-block-end: 1px solid var(--border);
+      border-inline-end: 1px solid var(--border);
+      min-width: 140px;
+      z-index: 1;
+    }
+
+    tbody td {
+      padding: 0.85rem 1rem;
+      border-block-end: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    @container (width < 600px) {
+      table, thead, tbody, tr, th, td {
+        display: block;
+      }
+      thead {
+        display: none;
+      }
+      tr {
+        margin-block-end: 1rem;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      tbody th {
+        position: static;
+        background: #eff6ff;
+        border-inline-end: none;
+      }
+      tbody td::before {
+        content: attr(data-label) ": ";
+        font-weight: 700;
+        color: var(--gold);
+      }
+    }
+
+    /* Quiz */
+    .quiz-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      background: var(--accent-soft);
+      border: 1px solid #bfdbfe;
+      padding: 1rem 1.25rem;
+      border-radius: 14px;
+    }
+
+    .score-pill {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+
+    .reset-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0.55rem 1rem;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.35rem;
+    }
+
+    .q-title {
+      font-weight: 700;
+      font-size: 1.06rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .options {
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .opt-btn {
+      text-align: right;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 0.75rem 1rem;
+      font-size: 0.96rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      background: #eff6ff;
+      border-color: #93c5fd;
+    }
+
+    .opt-btn.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      color: #14532d;
+      font-weight: 700;
+    }
+
+    .opt-btn.wrong {
+      background: var(--err-bg);
+      border-color: var(--err);
+      color: #7f1d1d;
+    }
+
+    .q-feedback {
+      margin-top: 0.85rem;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      display: none;
+    }
+
+    .q-feedback.show {
+      display: block;
+    }
+
+    .q-feedback.ok {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      color: #166534;
+    }
+
+    .q-feedback.err {
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <h1>📜 סיפורי האבות 1 — מרכז הלמידה של שלי</h1>
+      <p>בראשית פרקים י"ב, ט"ו, ט"ז, י"ח, כ"א | רעיונות מרכזיים, דמויות, מושגים, השוואות ובוחן אמריקאי</p>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <div class="tablist-wrap" role="tablist" aria-label="מדורי למידה">
+      <button type="button" role="tab" id="tab-chapters" aria-selected="true" tabindex="0">📖 פרקים ורעיונות</button>
+      <button type="button" role="tab" id="tab-concepts" aria-selected="false" tabindex="-1">🔑 בנק מושגים (20)</button>
+      <button type="button" role="tab" id="tab-compare" aria-selected="false" tabindex="-1">⚖️ השוואות בין פרקים</button>
+      <button type="button" role="tab" id="tab-quiz" aria-selected="false" tabindex="-1">🎯 בוחן אמריקאי (18)</button>
+    </div>
+
+    <!-- PANEL 1: CHAPTERS -->
+    <section role="tabpanel" id="panel-chapters" aria-labelledby="tab-chapters">
+      <div class="panel-inner">
+        <article class="card">
+          <span class="badge">פרק י"ב</span>
+          <h2>"לך לך" והירידה למצרים</h2>
+          <div class="grid-2">
+            <div class="mini-box">
+              <strong>מהלך העלילה:</strong>
+              <ul class="clean">
+                <li>ה' מצווה על אברם לעזוב את ארצו, מולדתו ובית אביו (חלקי זהות הולכים ומתקרבים — מעין <strong>הדרגה</strong>) אל ארץ לא נודעת.</li>
+                <li>ה' מבטיח <strong>7 ברכות</strong> (גוי גדול, ברכה, גדולה, ברכה לנברכים/קללה למקללים, והארץ).</li>
+                <li>מיד בהגיעו לכנען פורץ <strong>רעב</strong> — מבחן אמונה! אברם יורד למצרים, מציג את שרי כאחותו מפחד שיהרגוהו.</li>
+                <li>ה' פוגע בפרעה בנגעים; פרעה נוזף באברם ("מה זאת עשית לי") ומשלח אותו ברכוש רב.</li>
+              </ul>
+            </div>
+            <div class="mini-box">
+              <strong>דמויות, רעיונות ומסרים:</strong>
+              <ul class="clean">
+                <li><strong>אברם:</strong> מצד אחד ציות מוחלט ("וילך אברם כאשר דיבר אליו ה'"), מצד שני אנושי — פוחד וטועה מוסרית במצרים.</li>
+                <li><strong>שרי:</strong> שותקת לגמרי בפרק; מוקרבת לטובת הצלת אברם.</li>
+                <li><strong>פרעה:</strong> מוצג באופן מפתיע כבעל מצפון מוסרי שמוכיח את אברם.</li>
+                <li><strong>מסר:</strong> "מעשה אבות סימן לבנים" — הירידה למצרים בפרק י"ב מקבילה לירידת עם ישראל למצרים (רעב ← ירידה ← נגעים ← שילוח ברכוש).</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="badge">פרק ט"ו</span>
+          <h2>ברית בין הבתרים</h2>
+          <div class="grid-2">
+            <div class="mini-box">
+              <strong>מהלך העלילה:</strong>
+              <ul class="clean">
+                <li>ה' מרגיע את אברם ("אל תירא אברם, אנוכי מגן לך"), ואברם שופך את ליבו על העקרות ("אנוכי הולך ערירי").</li>
+                <li>ה' מראה לו את הכוכבים: "כה יהיה זרעך" — ואברם מאמין ("והאמן בה' ויחשבה לו צדקה").</li>
+                <li>אברם שואל: "במה אדע כי אירשנה?" — ובתגובה נכרתת <strong>ברית בין הבתרים</strong>.</li>
+                <li>אברם נרדם ב"אימה חשכה גדולה", שומע נבואה על <strong>400 שנות שעבוד</strong> ("כי גר יהיה זרעך"), ובסוף "תנור עשן ולפיד אש" עוברים בין הבתרים.</li>
+              </ul>
+            </div>
+            <div class="mini-box">
+              <strong>רעיונות מרכזיים ומסרים:</strong>
+              <ul class="clean">
+                <li><strong>משמעות הברית:</strong> בעולם העתיק הצדדים עברו בין חלקי בהמה כדי להראות שמי שיפר ברית גורלו כמותם.</li>
+                <li><strong>חידוש הברית:</strong> רק ה' (באש ובעשן) עובר בין הבתרים — כלומר זו <strong>ברית חד-צדדית</strong> שבה ה' מתחייב ללא תנאי!</li>
+                <li><strong>סיבתיות היסטורית:</strong> עיכוב הירושה ל-400 שנה נובע מצדק ה' ("כי לא שלם עוון האמורי עד הנה").</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="badge">פרק ט"ז</span>
+          <h2>שרי, הגר ולידת ישמעאל</h2>
+          <div class="grid-2">
+            <div class="mini-box">
+              <strong>מהלך העלילה:</strong>
+              <ul class="clean">
+                <li>שרי העקרה מציעה לאברם לקחת את הגר שפחתה ("אולי אבנה ממנה").</li>
+                <li>הגר הרה ו"ותקל גברתה בעיניה" (מזלזלת בשרי).</li>
+                <li>שרי מתלוננת לאברם ("חמסי עליך"), אברם מסיר אחריות ("הנה שפחתך בידך"), ושרי מענה את הגר עד שהיא בורחת למדבר.</li>
+                <li>מלאך ה' פוגש את הגר ליד המעיין, מצווה שתחזור ותתענה, ומבטיח בן: <strong>ישמעאל</strong> ("כי שמע ה' אל עונייך").</li>
+              </ul>
+            </div>
+            <div class="mini-box">
+              <strong>רעיונות, חברה ומסרים:</strong>
+              <ul class="clean">
+                <li><strong>רקע משפטי (חוקי חמורבי):</strong> מסירת שפחה לגבר כדי שיוליד ממנה בן הייתה נורמה משפטית מוכרת במזרח הקדום, אך אסור היה לשפחה להתנשא על גברתה.</li>
+                <li><strong>ביקורת מוסרית מרומזת:</strong> המקרא אינו מצדיק את העינוי — ה' שומע דווקא את קול הגר השפחה הנרדפת.</li>
+                <li><strong>מדרש שם:</strong> "ישמעאל" + "באר לחי ראי" (האל הרואה אותי בעוניי).</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="badge">פרק י"ח</span>
+          <h2>שלושת המלאכים והוויכוח על סדום</h2>
+          <div class="grid-2">
+            <div class="mini-box">
+              <strong>חלק א' — הבשורה על יצחק:</strong>
+              <ul class="clean">
+                <li>אברהם יושב בפתח האוהל בחום היום ומארח בזריזות מופלאה 3 אורחים ("וירוץ", "וימהר").</li>
+                <li>אחד האורחים מבשר: בעוד שנה יהיה לשרה בן.</li>
+                <li>שרה צוחקת בקרבה ("אחרי בלותי הייתה לי עדנה") וה' שואל שאלה רטורית: <strong>"היפלא מה' דבר?"</strong>.</li>
+              </ul>
+            </div>
+            <div class="mini-box">
+              <strong>חלק ב' — התדיינות אברהם על סדום:</strong>
+              <ul class="clean">
+                <li>ה' משתף את אברהם בכוונתו להפוך את סדום ועמורה (בגלל צעקת החמס).</li>
+                <li>אברהם עומד ומנהל מו"מ מוסרי אמיץ: <strong>"האף תספה צדיק עם רשע?"</strong>, <strong>"השופט כל הארץ לא יעשה משפט?"</strong>.</li>
+                <li>מו"מ מ-50 צדיקים עד 10 — אברהם מגן על הצדק האוניברסלי (גמול אישי מול ענישה קולקטיבית), אך אין בסדום אפילו 10 צדיקים.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="badge">פרק כ"א</span>
+          <h2>הולדת יצחק, גירוש ישמעאל וברית אבימלך</h2>
+          <div class="grid-2">
+            <div class="mini-box">
+              <strong>חלק א' — שמחה ומשבר במשפחה:</strong>
+              <ul class="clean">
+                <li>יצחק נולד ("צחוק עשה לי אלוהים"). ביום גמלו רואה שרה את ישמעאל "מצחק" (לועג/מתחרה על הירושה) ודורשת לגרשו.</li>
+                <li>אברהם כואב מאוד ("וירע הדבר מאוד בעיני אברהם"), אך ה' מכריע לטובת שרה: <strong>"כי ביצחק ייקרא לך זרע"</strong>.</li>
+                <li>הגר וישמעאל גוועים בצמא במדבר באר שבע; ה' שומע את קול הנער, פוקח את עיני הגר לבאר מים ומקיים את הבטחתו.</li>
+              </ul>
+            </div>
+            <div class="mini-box">
+              <strong>חלק ב' — הברית עם אבימלך:</strong>
+              <ul class="clean">
+                <li>אבימלך מלך גרר רואה ש"אלוהים עמך" ומבקש לכרות ברית שלום והגינות.</li>
+                <li>אברהם מוכיח את אבימלך על גזל באר המים ונותן לו <strong>7 כבשות</strong> כעדות לבעלותו על הבאר.</li>
+                <li>מדרש שם כפול ל<strong>באר שבע</strong> (7 כבשות + שבועה), ואברהם נוטע אשל ומבסס את אחיזתו בארץ.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PANEL 2: CONCEPTS -->
+    <section role="tabpanel" id="panel-concepts" aria-labelledby="tab-concepts" hidden>
+      <div class="panel-inner">
+        <div class="card">
+          <h2>🔑 בנק מושגים חשובים למבחן</h2>
+          <div class="filter-bar">
+            <input type="search" id="conceptSearch" class="search-input" placeholder="חיפוש מושג (למשל: מדרש שם, צדק, ברית, חמורבי)...">
+            <button type="button" class="pill-btn active" data-filter="all">הכל (20)</button>
+            <button type="button" class="pill-btn" data-filter="יב">פרק י"ב</button>
+            <button type="button" class="pill-btn" data-filter="טו">פרק ט"ו</button>
+            <button type="button" class="pill-btn" data-filter="טז">פרק ט"ז</button>
+            <button type="button" class="pill-btn" data-filter="יח">פרק י"ח</button>
+            <button type="button" class="pill-btn" data-filter="כא">פרק כ"א</button>
+          </div>
+          <div class="concepts-grid" id="conceptsGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 3: COMPARISONS -->
+    <section role="tabpanel" id="panel-compare" aria-labelledby="tab-compare" hidden>
+      <div class="panel-inner">
+        <article class="card">
+          <h2>⚖️ השוואה 1: גירוש הגר (פרק ט"ז) מול גירוש ישמעאל (פרק כ"א)</h2>
+          <div tabindex="0" role="region" aria-label="השוואת גירוש הגר וישמעאל" class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>קריטריון</th>
+                  <th>פרק ט"ז (בריחת הגר)</th>
+                  <th>פרק כ"א (גירוש הגר וישמעאל)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>מי יוזם את הפרידה?</th>
+                  <td data-label="פרק ט'ז">הגר בורחת מרצונה אחרי ש"ותענה שרי".</td>
+                  <td data-label="פרק כ'א">שרה דורשת מאברהם לגרשם: "גרש האמה הזאת ואת בנה".</td>
+                </tr>
+                <tr>
+                  <th>הסיבה למשבר</th>
+                  <td data-label="פרק ט'ז">הגר הרה ומזלזלת בגבירתה ("ותקל גברתה בעיניה").</td>
+                  <td data-label="פרק כ'א">ישמעאל "מצחק" — חשש שיתחרה עם יצחק על הירושה.</td>
+                </tr>
+                <tr>
+                  <th>עמדת אברהם</th>
+                  <td data-label="פרק ט'ז">פסיבי ומסיר אחריות: "הנה שפחתך בידך".</td>
+                  <td data-label="פרק כ'א">כואב ומתנגד בלב, אך מציית לה': "וירע הדבר מאוד בעיני אברהם".</td>
+                </tr>
+                <tr>
+                  <th>עמדת ה' / המלאך</th>
+                  <td data-label="פרק ט'ז">שולח את הגר לחזור ("שובי אל גברתך והתעני").</td>
+                  <td data-label="פרק כ'א">מאשר את הגירוש ("כי ביצחק ייקרא לך זרע") ולא מחזירם.</td>
+                </tr>
+                <tr>
+                  <th>ישועה במדבר</th>
+                  <td data-label="פרק ט'ז">מלאך מוצא אותה ליד עין המים ומבשר על ישמעאל ("שמע ה'").</td>
+                  <td data-label="פרק כ'א">ה' שומע את קול הנער ופוקח את עיני הגר לבאר מים.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card">
+          <h2>⚖️ השוואה 2: "מעשה אבות סימן לבנים" — אברם במצרים (י"ב) מול יציאת מצרים</h2>
+          <div tabindex="0" role="region" aria-label="מעשה אבות סימן לבנים" class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>השלב</th>
+                  <th>אברם ושרי (פרק י"ב)</th>
+                  <th>בני ישראל במצרים (המשך התורה)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>הסיבה לירידה</th>
+                  <td data-label="אברם (י'ב)">רעב כבד בארץ כנען.</td>
+                  <td data-label="בני ישראל">רעב כבד בארץ כנען (בימי יוסף ויעקב).</td>
+                </tr>
+                <tr>
+                  <th>האיום במצרים</th>
+                  <td data-label="אברם (י'ב)">סכנת מוות לאברם ולקיחת שרי לבית פרעה.</td>
+                  <td data-label="בני ישראל">שעבוד וגזירת "כל הבן הילוד היאורה תשליכוהו".</td>
+                </tr>
+                <tr>
+                  <th>התערבות ה'</th>
+                  <td data-label="אברם (י'ב)">"וינגע ה' את פרעה נגעים גדולים".</td>
+                  <td data-label="בני ישראל">עשר המכות על פרעה ומצרים.</td>
+                </tr>
+                <tr>
+                  <th>היציאה ממצרים</th>
+                  <td data-label="אברם (י'ב)">פרעה משלח אותם והם עולים "במקנה, בכסף ובזהב".</td>
+                  <td data-label="בני ישראל">יציאה "ברכוש גדול" (כמו שהובטח גם בפרק ט"ו, 14).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card">
+          <h2>⚖️ השוואה 3: שתי בריתות — ה' ואברם (ט"ו) מול אברהם ואבימלך (כ"א)</h2>
+          <div tabindex="0" role="region" aria-label="השוואת הבריתות" class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>מאפיין</th>
+                  <th>ברית בין הבתרים (פרק ט"ו)</th>
+                  <th>ברית באר שבע (פרק כ"א)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>הצדדים לברית</th>
+                  <td data-label="פרק ט'ו">ה' ואברם (ברית דתית-לאומית).</td>
+                  <td data-label="פרק כ'א">אברהם ואבימלך מלך גרר (ברית מדינית-שכנות).</td>
+                </tr>
+                <tr>
+                  <th>אופי המחויבות</th>
+                  <td data-label="פרק ט'ו"><strong>חד-צדדית</strong> — רק ה' עובר בין הבתרים.</td>
+                  <td data-label="פרק כ'א"><strong>הדדית / דו-צדדית</strong> — שבועת שלום ואמון הדדית.</td>
+                </tr>
+                <tr>
+                  <th>טקס וסמל</th>
+                  <td data-label="פרק ט'ו">ביתור בהמות + "תנור עשן ולפיד אש".</td>
+                  <td data-label="פרק כ'א">הענקת 7 כבשות + שבועה ליד באר המים.</td>
+                </tr>
+                <tr>
+                  <th>מטרת הברית</th>
+                  <td data-label="פרק ט'ו">הבטחת הארץ והזרע ומתן ודאות לאברם.</td>
+                  <td data-label="פרק כ'א">הסדרת גבולות, ביטחון ובעלות על מקור מים.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card">
+          <h2>⚖️ השוואה 4: דמות אברהם — שתיקה (י"ב) מול מאבק מוסרי (י"ח)</h2>
+          <div tabindex="0" role="region" aria-label="התפתחות דמות אברהם" class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>היבט</th>
+                  <th>פרק י"ב (מצרים)</th>
+                  <th>פרק י"ח (סדום)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>האתגר</th>
+                  <td data-label="מצרים (י'ב)">פחד אישי על חייו מול פרעה.</td>
+                  <td data-label="סדום (י'ח)">גורל עיר זרה שלמה וצדיקים בתוכה.</td>
+                </tr>
+                <tr>
+                  <th>תגובת אברהם</th>
+                  <td data-label="מצרים (י'ב)">שתיקה והסתרת האמת ("אחותי היא"); מובל על ידי פרעה.</td>
+                  <td data-label="סדום (י'ח)">עומד מול ה' באומץ, מתווכח ומאתגר: "השופט כל הארץ לא יעשה משפט?".</td>
+                </tr>
+                <tr>
+                  <th>מה לומדים?</th>
+                  <td data-label="מצרים (י'ב)">אברהם בתחילת דרכו לומד מטעויותיו; יש לו חולשות אנושיות.</td>
+                  <td data-label="סדום (י'ח)">התפתחות מוסרית: אברהם הופך למנהיג אוניברסלי של "צדקה ומשפט".</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PANEL 4: QUIZ -->
+    <section role="tabpanel" id="panel-quiz" aria-labelledby="tab-quiz" hidden>
+      <div class="panel-inner">
+        <div class="quiz-header">
+          <div>
+            <strong>🎯 תרגול שאלות אמריקאיות בסגנון מבחן</strong>
+            <div style="font-size: 0.9rem; color: var(--muted);">בחרי תשובה בכל שאלה ותקבלי פידבק והסבר מיידי</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:0.85rem;">
+            <span class="score-pill" id="quizScore">ציון: 0 / 18</span>
+            <button type="button" class="reset-btn" id="resetQuizBtn">איפוס בוחן</button>
+          </div>
+        </div>
+        <div id="quizContainer" class="panel-inner"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // --- Accessible Tabs Logic ---
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+    function activateTab(selectedTab) {
+      tabs.forEach((tab, idx) => {
+        const isSelected = tab === selectedTab;
+        tab.setAttribute('aria-selected', String(isSelected));
+        tab.tabIndex = isSelected ? 0 : -1;
+        panels[idx].hidden = !isSelected;
+      });
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => activateTab(tab));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          // RTL: ArrowLeft goes next, ArrowRight goes previous
+          const dir = e.key === 'ArrowLeft' ? 1 : -1;
+          const nextIdx = (index + dir + tabs.length) % tabs.length;
+          tabs[nextIdx].focus();
+          activateTab(tabs[nextIdx]);
+        }
+      });
+    });
+
+    // --- Concepts Data (20 key concepts) ---
+    const concepts = [
+      { title: "לך לך (שלוש הנטישות)", chapter: "יב", desc: "הציווי של ה' לאברם לעזוב 'מארצך וממולדתך ומבית אביך'. מדורג מהרחוק לקרוב וממחיש את גודל מבחן האמונה והוויתור על כל עוגני הזהות." },
+      { title: "שבע הברכות (י\"ב, 1–3)", chapter: "יב", desc: "רצף ההבטחות שאברם מקבל בתמורה לנטישה: להפוך לגוי גדול, ברכה, גדולה ושהעולם יבורך דרכו." },
+      { title: "מעשה אבות סימן לבנים", chapter: "יב", desc: "עיקרון פרשני שלפיו אירועי האבות מקדימים את ההיסטוריה של עם ישראל — במיוחד ירידת אברם למצרים (רעב, נגעים, רכוש) מול יציאת מצרים." },
+      { title: "מילה מנחה", chapter: "יב", desc: "מילה או שורש החוזרים בטקסט ומדגישים רעיון מרכזי (למשל 'ברך' בי\"ב, 'צחק' בי\"ח וכ\"א, 'שמע' בט\"ז וכ\"א, 'ענה' בט\"ז)." },
+      { title: "מידה כנגד מידה", chapter: "יב", desc: "תגובה אלוהית או עלילתית ההולמת את המעשה. למשל: אברם מסתיר שאשתו שרי ומקבל יחס משפיל כביכול מפרעה הנוזף בו." },
+      { title: "ברית בין הבתרים", chapter: "טו", desc: "ברית רשמית בתרבות המזרח הקדום שבה חותכים בהמות לשניים ועוברים ביניהן כדי להתחייב שמי שיפר ברית ייענש כמותן." },
+      { title: "ברית חד-צדדית", chapter: "טו", desc: "בפרק ט\"ו רק ה' (כתנור עשן ולפיד אש) עובר בין הבתרים — כלומר ה' לבדו מתחייב לקיים את הבטחת הארץ והזרע ללא תנאי מוקדם." },
+      { title: "תנור עשן ולפיד אש", chapter: "טו", desc: "סמלים מוחשיים המייצגים את נוכחות ה' בעת כריתת הברית (האש והעשן מבטאים קדושה וכוח אלוהי, בדומה למעמד הר סיני)." },
+      { title: "תופעת העקרות", chapter: "טז", desc: "מוטיב חוזר בסיפורי האבות (שרי, רבקה, רחל) המדגיש כי הולדת בן ההבטחה אינה טבעית אלא נס והשגחה אלוהית." },
+      { title: "חוקי חמורבי (שפחה כתחליף)", chapter: "טז", desc: "נוהג משפטי במזרח הקדום: אישה עקרה מוסרת את שפחתה לבעלה כדי 'להיבנות' דרכה, אך אם השפחה מזלזלת בגבירתה מותר להשיב לה מעמד נחות (ללא מכירה לעבדות)." },
+      { title: "מדרש שם — ישמעאל", chapter: "טז", desc: "הסבר לשם הילד מתוך העלילה: 'וקראת שמו ישמעאל כי שמע ה' אל עונייך' (ט\"ז, 11). בפרק כ\"א מופיע מדרש שם מהדהד נוסף ('כי שמע אלוהים אל קול הנער')." },
+      { title: "באר לחי ראי", chapter: "טז", desc: "שם המקום שבו התגלה המלאך להגר: אטיולוגיה שפירושה 'האל הרואה אותי ונותן לי חיים' בעוניי." },
+      { title: "הכנסת אורחים", chapter: "יח", desc: "ערך מוסרי מרכזי בסיפור אברהם באלוני ממרא — מודגש בפעלי זריזות ('רץ', 'וימהר', 'מהרי') ובנדיבות למען עוברי אורח זרים." },
+      { title: "האנשה (אנתרופומורפיזם)", chapter: "יח", desc: "הצגת ה' או מלאכיו בדמות ובמעשים אנושיים (הולכים, אוכלים, אומרים 'ארדה נא ואראה')." },
+      { title: "שאלה רטורית", chapter: "יח", desc: "שאלה שהתשובה עליה ברורה ונועדה לחזק מסר: 'היפלא מה' דבר?' (כל יכולת ה'), 'השופט כל הארץ לא יעשה משפט?' (צדק מוסרי)." },
+      { title: "עונש קולקטיבי מול גמול אישי", chapter: "יח", desc: "לב הוויכוח של אברהם על סדום: האם הוגן להשמיד את כולם יחד ('האף תספה צדיק עם רשע') או שעל הצדיקים להציל את העיר?" },
+      { title: "תפילת סנגוריה / תיווך", chapter: "יח", desc: "עמידת הנביא/המנהיג מול ה' כדי להגן על בני אדם אחרים, גם כשהם חוטאים וזרים לו (אברהם מתווך למען אנשי סדום)." },
+      { title: "מדרש שם — יצחק", chapter: "כא", desc: "נגזר מהפועל 'צחק': שרה צחקה בספק (י\"ח), ואחרי הלידה הצחוק הופך לשמחה גלויה: 'צחוק עשה לי אלוהים' (כ\"א, 6)." },
+      { title: "המצחק (כ\"א, 9)", chapter: "כא", desc: "הפועל שמתאר את ישמעאל וגורם למשבר עם שרה: עשוי להתפרש כלעג, משחק תחרותי על הירושה או איום על מעמד יצחק." },
+      { title: "אטיולוגיה — באר שבע", chapter: "כא", desc: "סיפור סיבתי המסביר מדוע נקרא המקום 'באר שבע': חיבור בין 7 הכבשות שנתן אברהם לבין השבועה שנשבעו הוא ואבימלך." }
+    ];
+
+    const grid = document.getElementById('conceptsGrid');
+    const searchInput = document.getElementById('conceptSearch');
+    const filterBtns = Array.from(document.querySelectorAll('.pill-btn'));
+    let activeChapter = 'all';
+
+    function renderConcepts() {
+      const q = searchInput.value.trim();
+      const filtered = concepts.filter(c => {
+        const matchCh = activeChapter === 'all' || c.chapter === activeChapter;
+        const matchQ = !q || c.title.includes(q) || c.desc.includes(q);
+        return matchCh && matchQ;
+      });
+      grid.innerHTML = filtered.map(c => `
+        <article class="concept-card">
+          <div class="concept-meta">פרק ${c.chapter}"</div>
+          <h4>${c.title}</h4>
+          <p style="margin:0; font-size:0.95rem; color:#334155;">${c.desc}</p>
+        </article>
+      `).join('') || '<p>לא נמצאו מושגים תואמים.</p>';
+    }
+
+    searchInput.addEventListener('input', renderConcepts);
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeChapter = btn.dataset.filter;
+        renderConcepts();
+      });
+    });
+    renderConcepts();
+
+    // --- Quiz Data (18 multiple choice questions) ---
+    const questions = [
+      {
+        q: "1. בציווי 'לך לך מארצך וממולדתך ומבית אביך' (י\"ב, 1) ניכר אמצעי ספרותי של:",
+        opts: ["הדרגה מהרחוק לקרוב, הממחישה את הקושי הגובר של הנטישה", "הגזמה מופרזת שנועדה להפחיד את אברם", "ניגוד בין הרעב בכנען לשפע בחרן", "דימוי של אברם לכוכבים"],
+        ans: 0,
+        exp: "זהו מבנה מדורג מהכללי לאישי (ארץ ← מולדת ← בית אב), שמדגיש כמה עמוק הוויתור שנדרש מאברם."
+      },
+      {
+        q: "2. מהו הקושי האמוני המרכזי המופיע מיד לאחר הגעת אברם לארץ כנען בפרק י\"ב?",
+        opts: ["מלחמה עם אבימלך", "רעב כבד בארץ שהובטח לו שיתברך בה", "לידת ישמעאל", "הוויכוח על סדום"],
+        ans: 1,
+        exp: "ה' הבטיח להביא אותו לארץ מבורכת, ומיד כשמגיע פורץ רעב שמאלץ אותו לרדת למצרים — מבחן אמונה!"
+      },
+      {
+        q: "3. כיצד מציג פרק י\"ב את פרעה לעומת אברם במצרים?",
+        opts: ["פרעה אכזרי ואברם גיבור מושלם", "פרעה מוכיח את אברם על השקר ('מה זאת עשית לי') ומשלח אותו", "פרעה מסרב לתת לאברם לצאת", "אברם מתווכח עם פרעה על צדק"],
+        ans: 1,
+        exp: "באופן מפתיע, פרעה הגוי נוזף באברם על חוסר הכנות, ואברם שותק."
+      },
+      {
+        q: "4. מדוע נחשב סיפור הירידה למצרים בפרק י\"ב לדגם של 'מעשה אבות סימן לבנים'?",
+        opts: ["כי אברם חי במצרים 400 שנה", "כי הרצף: רעב ← ירידה למצרים ← נגעים על פרעה ← יציאה ברכוש רב חוזר ביציאת מצרים", "כי משה נולד בפרק י\"ב", "כי שרי ואחיה בנו ערים"],
+        ans: 1,
+        exp: "קווי הדמיון בין סיפור אברם לסיפור יציאת מצרים מדויקים להפליא."
+      },
+      {
+        q: "5. מה מבקש אברם בתחילת פרק ט\"ו ('אדוני ה' מה תיתן לי ואנוכי הולך ערירי')?",
+        opts: ["רכוש רב", "בן ויורש משלו, כי אליעזר עבדו יורש אותו", "שלום עם פרעה", "באר מים בבאר שבע"],
+        ans: 1,
+        exp: "אברם מביע כאב וחשש שכל ההבטחות חסרות ערך אם אין לו צאצא ביולוגי."
+      },
+      {
+        q: "6. מה מייחד את 'ברית בין הבתרים' בפרק ט\"ו מבחינת המחויבות?",
+        opts: ["שני הצדדים עוברים יחד בין הבתרים", "רק תנור העשן ולפיד האש (סמלי ה') עוברים בין הבתרים — זו ברית חד-צדדית", "אברהם מקריב 7 כבשות", "פרעה משמש כעד"],
+        ans: 1,
+        exp: "בדרך כלל שני הכורתים עוברים; כאן ה' לבדו עובר ומתחייב ללא תנאי להבטחת הארץ."
+      },
+      {
+        q: "7. לפי פרק ט\"ו, מדוע נדחית ירושת הארץ ל'דור רביעי' (400 שנות גלות)?",
+        opts: ["כי 'לא שלם עוון האמורי עד הנה' — יש להמתין עד שתושבי הארץ יחטאו במידה המצדיקה עונש", "כי אברם לא בנה מזבח", "כי יצחק עדיין לא נולד", "כי המצרים ביקשו עזרה"],
+        ans: 0,
+        exp: "פס' 16 מלמד שה' נוהג בצדק ואינו מנשל את האמורי כל עוד לא הגיע שיא חטאו."
+      },
+      {
+        q: "8. מהו הרקע התרבותי-משפטי להצעת שרי בפרק ט\"ז לתת את הגר לאברם?",
+        opts: ["חוקי חמורבי, שאפשרו לאישה עקרה למסור שפחה לבעלה כדי 'להיבנות' ממנה", "מנהג מצרי של נישואי כפייה", "ברית בין הבתרים", "ציווי מפורש של ה' בפרק י\"ב"],
+        ans: 0,
+        exp: "בחוקי המזרח הקדום (חמורבי) זה היה פתרון מקובל לעקרות."
+      },
+      {
+        q: "9. מה אומר המלאך להגר בפרק ט\"ז כשמוצא אותה ליד המעיין?",
+        opts: ["אל תחזרי לעולם לאברם ושרי", "שובי אל גברתך והתעני תחת ידיה, ובנך ייקרא ישמעאל", "לכי למצרים לבית פרעה", "בקשי 7 כבשות מאברהם"],
+        ans: 1,
+        exp: "המלאך מורה לה לחזור כדי שהילד יגדל בבית אברהם, ומעודד אותה במדרש השם 'ישמעאל'."
+      },
+      {
+        q: "10. מהי המטרה הספרותית של ריבוי פעלי הזריזות ('רץ', 'מהרי', 'וימהר') בתחילת פרק י\"ח?",
+        opts: ["להראות שאברהם פחד משלושת האורחים", "להבליט את התלהבותו ונדיבותו של אברהם במצוות הכנסת אורחים", "להראות שהיה רעב בארץ", "להסביר למה שרה כעסה"],
+        ans: 1,
+        exp: "הזריזות מדגישה עד כמה אברהם שמח לכבד אורחים זרים גם בחום היום."
+      },
+      {
+        q: "11. מה מביעה השאלה הרטורית 'היפלא מה' דבר?' (י\"ח, 14)?",
+        opts: ["שה' אינו יודע מה יקרה בעתיד", "שום דבר אינו בלתי אפשרי עבור ה' — גם לידה בגיל זקנה", "שהאורחים אינם מאמינים לשרה", "שסדום תיהרס מיד"],
+        ans: 1,
+        exp: "השאלה באה בתגובה לצחוק הספק של שרה ומזכירה את כל-יכולתו של ה'."
+      },
+      {
+        q: "12. מדוע משתף ה' את אברהם בכוונתו להשמיד את סדום (י\"ח, 17–19)?",
+        opts: ["כי אברהם צריך להוביל את העם לעשות 'צדקה ומשפט' ולכן ראוי שיהיה שותף לדיון מוסרי", "כי ה' לא ידע איפה נמצאת סדום", "כדי שאברהם ישמח בנפילת רשעים", "כדי להחזיר את שרי ממצרים"],
+        ans: 0,
+        exp: "אברהם נבחר לייסד אומה שדרכה 'צדקה ומשפט', ולכן ה' מכניס אותו לדילמת הצדק."
+      },
+      {
+        q: "13. מהו העיקרון המוסרי שאברהם תובע בוויכוח על סדום ('האף תספה צדיק עם רשע')?",
+        opts: ["ענישה קולקטיבית היא תמיד הדרך הטובה ביותר", "התנגדות לענישה קולקטיבית והגנה על צדיקים (גמול אישי / רחמים למען מיעוט צדיק)", "יש להעניש רק את המלכים", "אין דבר כזה צדיקים בעולם"],
+        ans: 1,
+        exp: "אברהם מתעמת עם ה' בשם הצדק האוניברסלי: 'השופט כל הארץ לא יעשה משפט?'."
+      },
+      {
+        q: "14. איזה שינוי משמעות עובר השורש 'צ-ח-ק' בין פרק י\"ח לפרק כ\"א?",
+        opts: ["אין קשר בין הפרקים", "בי\"ח זהו צחוק של ספק וחוסר אמון מצד שרה; בכ\"א זהו צחוק של שמחה ופליאה ('צחוק עשה לי אלוהים')", "בכ\"א זהו צחוק של פחד", "בי\"ח רק ישמעאל צוחק"],
+        ans: 1,
+        exp: "מילה מנחה שמקבלת משמעות הפוכה אחרי קיום ההבטחה!"
+      },
+      {
+        q: "15. מדוע מצווה ה' על אברהם לשמוע בקול שרה ולגרש את ישמעאל בפרק כ\"א?",
+        opts: ["כי ה' שונא את ישמעאל", "כי ההמשכיות של הברית והזרע המובטח היא דרך יצחק ('כי ביצחק ייקרא לך זרע')", "כי אבימלך ביקש זאת", "כי הגר סירבה לשתות מים"],
+        ans: 1,
+        exp: "גם אברהם כואב את הפרידה, אבל ה' קובע שמבחינה ייעודית השושלת תימשך דרך יצחק (ולישמעאל יהיה עתיד משלו)."
+      },
+      {
+        q: "16. מה משותף להצלת הגר בפרק ט\"ז ולהצלת ישמעאל בפרק כ\"א?",
+        opts: ["בשני המקרים מדובר במדבר, מצוקת מים וגילוי באר בעזרת שמיעת ה'/המלאך", "בשני המקרים הם חוזרים לבית אברהם", "בשני המקרים אבימלך מציל אותם", "בשני המקרים מוקרבות 7 כבשות"],
+        ans: 0,
+        exp: "שני הסיפורים מדגישים את השגחת ה' על החלשים והשוליים במדבר ('שמע אלוהים')."
+      },
+      {
+        q: "17. מה מסמלות שבע הכבשות שנותן אברהם לאבימלך בפרק כ\"א?",
+        opts: ["תשלום מס על קניית מצרים", "עדות משפטית לכך שאברהם הוא שחפר את הבאר והיא שייכת לו", "קורבן לברית בין הבתרים", "מתנה ליום הולדתו של יצחק"],
+        ans: 1,
+        exp: "'כי את שבע כבשות תיקח מידי בעבור תהיה לי לעדה כי חפרתי את הבאר הזאת' (כ\"א, 30)."
+      },
+      {
+        q: "18. מהו פשר השם הכפול (אטיולוגיה) של 'באר שבע'?",
+        opts: ["הבאר של אשת אברהם השביעית", "שבועה שנשבעו אברהם ואבימלך + שבע הכבשות שניתנו לעדות", "שבע שנים של רעב", "שבעת המלאכים שביקרו את שרה"],
+        ans: 1,
+        exp: "כ\"א, 31: 'על כן קרא למקום ההוא באר שבע כי שם נשבעו שניהם' (לצד שבע הכבשות)."
+      }
+    ];
+
+    const quizContainer = document.getElementById('quizContainer');
+    const scoreEl = document.getElementById('quizScore');
+    const resetBtn = document.getElementById('resetQuizBtn');
+    let answered = new Map();
+
+    function updateScore() {
+      let correctCount = 0;
+      answered.forEach(isOk => { if (isOk) correctCount++; });
+      scoreEl.textContent = `ציון: ${correctCount} / ${questions.length}`;
+    }
+
+    function renderQuiz() {
+      answered.clear();
+      updateScore();
+      quizContainer.innerHTML = questions.map((item, qIdx) => `
+        <article class="q-card" data-q="${qIdx}">
+          <div class="q-title">${item.q}</div>
+          <div class="options">
+            ${item.opts.map((opt, oIdx) => `
+              <button type="button" class="opt-btn" data-o="${oIdx}">${opt}</button>
+            `).join('')}
+          </div>
+          <div class="q-feedback" id="fb-${qIdx}"></div>
+        </article>
+      `).join('');
+
+      quizContainer.querySelectorAll('.opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const card = btn.closest('.q-card');
+          const qIdx = Number(card.dataset.q);
+          if (answered.has(qIdx)) return;
+
+          const chosen = Number(btn.dataset.o);
+          const item = questions[qIdx];
+          const isOk = chosen === item.ans;
+          answered.set(qIdx, isOk);
+          updateScore();
+
+          const allBtns = card.querySelectorAll('.opt-btn');
+          allBtns.forEach((b, idx) => {
+            b.disabled = true;
+            if (idx === item.ans) b.classList.add('correct');
+            else if (idx === chosen) b.classList.add('wrong');
+          });
+
+          const fb = document.getElementById(`fb-${qIdx}`);
+          fb.className = `q-feedback show ${isOk ? 'ok' : 'err'}`;
+          fb.innerHTML = `${isOk ? '✅ כל הכבוד!' : '❌ כמעט — התשובה הנכונה מודגשת בירוק.'} ${item.exp}`;
+        });
+      });
+    }
+
+    resetBtn.addEventListener('click', renderQuiz);
+    renderQuiz();
+  </script>
+</body>
+</html>
